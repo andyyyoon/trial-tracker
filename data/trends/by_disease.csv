@@ -1,0 +1,7 @@
+by_disease,started_before,started_recent,change_pct,active_now,ended,stopped,stopped_pct
+als,198.0,247.0,25.0,198.0,437.0,88.0,20.1
+alzheimers,772.0,1018.0,32.0,725.0,2180.0,359.0,16.5
+huntingtons,51.0,62.0,22.0,45.0,152.0,26.0,17.1
+lewy_body,53.0,62.0,17.0,51.0,95.0,12.0,12.6
+parkinsons,979.0,1225.0,25.0,784.0,2305.0,314.0,13.6
+all,1982.0,2513.0,27.0,1718.0,5027.0,776.0,15.4

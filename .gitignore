@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/raw/
+data/off_topic.csv
+last_week.csv
