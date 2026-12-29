@@ -21,6 +21,34 @@ MUST_MENTION = {
 }
 
 
+# Results tables give race counts per arm, plus a total column when there is more than one arm.
+RACE_GROUPS = {"White": "white", "Black or African American": "black", "Asian": "asian"}
+
+
+def race_counts(study):
+    """Participants by race from a trial's posted results, or an empty dict if it posted none."""
+    results = study.get("resultsSection", {}).get("baselineCharacteristicsModule", {})
+    for measure in results.get("measures", []):
+        classes = measure.get("classes", [])
+        if measure.get("title") != "Race (NIH/OMB)" or len(classes) != 1:
+            continue
+        counts = {}
+        for category in classes[0].get("categories", []):
+            arms = []
+            for m in category.get("measurements", []):
+                try:
+                    arms.append((m["groupId"], int(m["value"])))
+                except (KeyError, ValueError):
+                    pass
+            if arms:  # the last group id is the total column when the trial reports one
+                counts[category["title"]] = sorted(arms)[-1][1]
+        if counts:
+            named = {RACE_GROUPS[t]: n for t, n in counts.items() if t in RACE_GROUPS}
+            named["other_race"] = sum(counts.values()) - sum(named.values())
+            return {f"n_{k}": v for k, v in named.items()}
+    return {}
+
+
 def to_row(study, disease):
     """Pick out the useful fields. Trials can leave fields blank, so use .get()."""
     p = study["protocolSection"]
@@ -28,6 +56,9 @@ def to_row(study, disease):
     design = p.get("designModule", {})
     interventions = p.get("armsInterventionsModule", {}).get("interventions", [])
     sponsor = p.get("sponsorCollaboratorsModule", {}).get("leadSponsor", {})
+    locations = p.get("contactsLocationsModule", {}).get("locations", [])
+    references = p.get("referencesModule", {}).get("references", [])
+    outcomes = p.get("outcomesModule", {}).get("primaryOutcomes", [])
     nct_id = p["identificationModule"]["nctId"]
     return {
         "nct_id": nct_id,
@@ -36,6 +67,7 @@ def to_row(study, disease):
         "conditions": "; ".join(p.get("conditionsModule", {}).get("conditions", [])),
         "keywords": "; ".join(p.get("conditionsModule", {}).get("keywords", [])),
         "study_type": design.get("studyType"),
+        "purpose": design.get("designInfo", {}).get("primaryPurpose"),
         "status": status.get("overallStatus"),
         "why_stopped": status.get("whyStopped"),
         "phase": ", ".join(design.get("phases", [])),
@@ -47,8 +79,13 @@ def to_row(study, disease):
         "start_date": status.get("startDateStruct", {}).get("date"),
         "completion_date": status.get("completionDateStruct", {}).get("date"),
         "last_update": status.get("lastUpdatePostDateStruct", {}).get("date"),
+        "primary_outcomes": "; ".join(o.get("measure", "") for o in outcomes),
+        "countries": "; ".join(sorted({l["country"] for l in locations if l.get("country")})),
+        "n_sites": len(locations),
+        "has_publication": any(r.get("type") in ("DERIVED", "RESULT") for r in references),
         "has_results": study.get("hasResults", False),
         "url": f"https://clinicaltrials.gov/study/{nct_id}",
+        **race_counts(study),
     }
 
 

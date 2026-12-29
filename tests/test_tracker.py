@@ -39,3 +39,32 @@ def test_compare_counts():
     assert result["started_before"] == 1
     assert result["started_recent"] == 2  # the withdrawn trial never started
     assert result["stopped"] == 2 and result["ended"] == 3
+
+
+def test_race_counts_uses_the_total_column():
+    from make_table import race_counts
+
+    study = {"resultsSection": {"baselineCharacteristicsModule": {"measures": [{
+        "title": "Race (NIH/OMB)",
+        "classes": [{"categories": [
+            {"title": "White", "measurements": [
+                {"groupId": "BG000", "value": "40"},
+                {"groupId": "BG001", "value": "60"},
+                {"groupId": "BG002", "value": "100"},
+            ]},
+            {"title": "Black or African American", "measurements": [{"groupId": "BG002", "value": "10"}]},
+            {"title": "Unknown or Not Reported", "measurements": [{"groupId": "BG002", "value": "5"}]},
+        ]}],
+    }]}}}
+    counts = race_counts(study)
+    assert counts["n_white"] == 100  # the arms are 40 and 60, so 100 is the total, not a fourth arm
+    assert counts["n_black"] == 10
+    assert counts["n_other_race"] == 5
+    assert race_counts({}) == {}
+
+
+def test_a_business_decision_is_not_about_the_drug():
+    from openings import NOT_THE_DRUG
+
+    assert reason("Study was terminated for business reasons") in NOT_THE_DRUG
+    assert reason("Did not demonstrate efficacy over placebo") not in NOT_THE_DRUG

@@ -1,0 +1,4 @@
+kind,n_white,n_black,n_asian,n_other_race,trials,people,white_pct,black_pct,asian_pct,other_race_pct
+"Company drug trials, phase 2 or 3",46272.0,1661.0,4566.0,1517.0,128,54016.0,85.7,3.1,8.5,2.8
+Non-drug trials,43647.0,10981.0,815.0,6994.0,154,62437.0,69.9,17.6,1.3,11.2
+University or other drug trials,4135.0,633.0,388.0,193.0,97,5349.0,77.3,11.8,7.3,3.6
