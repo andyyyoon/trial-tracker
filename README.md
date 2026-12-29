@@ -20,6 +20,8 @@ The charts below update every week, so they can differ slightly from the numbers
 
 ![Share of finished trials that stopped early](charts/stopped_by_approach.png)
 
+![Reasons given for stopping, phase 2 and 3 trials](charts/stop_reasons.png)
+
 ![Symptoms against the drug trials open for them](charts/symptom_gap.png)
 
 ![Who was enrolled in Alzheimer's trials that posted results](charts/who_is_enrolled.png)

@@ -84,13 +84,31 @@ def stopped_by_approach():
     save(fig, "stopped_by_approach")
 
 
+def stop_reasons():
+    """Why phase 2 and 3 trials stopped early, from each trial's own explanation."""
+    stopped = pd.read_csv(TRENDS / "stopped_trials.csv")
+    late = stopped[stopped["phase"].fillna("").str.contains("PHASE2|PHASE3")]
+    counts = late.loc[late["reason"] != "Not stated", "reason"].value_counts().sort_values()
+    fig, ax = new_chart(
+        f"Reasons given for stopping, phase 2 and 3 trials "
+        f"({counts.sum()} of {len(late)} gave one)", 4.5)
+    ax.barh(counts.index, counts.values, color=BLUE, height=0.6)
+    for name, value in counts.items():
+        ax.annotate(f"{value}", (value, name), xytext=(6, -4),
+                    textcoords="offset points", color=INK)
+    ax.set_xlim(0, counts.max() * 1.1)
+    ax.set_xticks([])
+    save(fig, "stop_reasons")
+
+
 def main():
     apply_style()
     OUT.mkdir(exist_ok=True)
     trials_per_year()
     growth_by_approach()
     stopped_by_approach()
-    print(f"Saved 3 charts to {OUT}")
+    stop_reasons()
+    print(f"Saved 4 charts to {OUT}")
 
 
 if __name__ == "__main__":
