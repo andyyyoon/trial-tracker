@@ -59,8 +59,16 @@ def is_drug(rows):
     return rows["intervention_types"].fillna("").str.contains(pattern) & rows["study_type"].eq("INTERVENTIONAL")
 
 
-def symptom_gap(trials):
-    """How many active drug trials target each symptom, against all active trials."""
+def symptom_gap(trials, disease=None):
+    """How many active drug trials target each symptom, against all active trials.
+
+    Pass a disease to count only its trials, which is what a comparison with
+    that disease's published symptom rates needs.
+    """
+    if disease:
+        # A trial can name two diseases, so pick the disease's rows before
+        # dropping duplicates: on the whole table only one of its rows survives.
+        trials = trials[trials["disease"].eq(disease)].drop_duplicates("nct_id")
     active = trials[trials["status"].isin(ACTIVE) & ~trials["purpose"].eq("DIAGNOSTIC")]
     drugs = active[is_drug(active)]
     rows = {}
@@ -157,6 +165,7 @@ def main():
     stopped = second_chances(trials)
     tables = {
         "symptom_gap": symptom_gap(trials),
+        "symptom_gap_parkinsons": symptom_gap(rows, disease="parkinsons"),
         "silent_results": silent,
         "second_chances": stopped,
         "early_signals": early_signals(trials),
