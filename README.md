@@ -20,6 +20,10 @@ The charts below update every week, so they can differ slightly from the numbers
 
 ![Share of finished trials that stopped early](charts/stopped_by_approach.png)
 
+![Symptoms against the drug trials open for them](charts/symptom_gap.png)
+
+![Who was enrolled in Alzheimer's trials that posted results](charts/who_is_enrolled.png)
+
 ## How it works
 
 | Step | File | What it does |
@@ -28,7 +32,10 @@ The charts below update every week, so they can differ slightly from the numbers
 | 2 | `src/make_table.py` | Builds one table and removes trials that never name the disease |
 | 3 | `src/trends.py` | Counts growth, early stops and the reasons given |
 | 4 | `src/charts.py` | Draws the charts |
-| 5 | `src/changes.py` | Compares two tables and lists what changed |
+| 5 | `src/openings.py` | Looks for gaps: symptoms with no drug trial, trials that never reported, trials stopped for reasons other than the drug, fast-growing approaches, who was enrolled and where trials run |
+| 6 | `src/openings_figures.py` | Draws the two figures for that analysis |
+| 7 | `src/figure_style.py` | One look for every figure: fonts, sizes, colours, print resolution |
+| 8 | `src/changes.py` | Compares two tables and lists what changed |
 
 Step 2 matters most. The site's search for "Parkinson Disease" also returns cancer trials that mention
 PD-1. Across the five diseases, the filter removes 554 search results.
@@ -45,6 +52,8 @@ python src/fetch.py
 python src/make_table.py
 python src/trends.py
 python src/charts.py
+python src/openings.py
+python src/openings_figures.py
 ```
 
 `python -m pytest` runs the tests.

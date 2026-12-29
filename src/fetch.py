@@ -25,6 +25,10 @@ FIELDS = [
     "ConditionsModule",
     "DesignModule",
     "ArmsInterventionsModule",
+    "OutcomesModule",
+    "ContactsLocationsModule",
+    "ReferencesModule",
+    "BaselineCharacteristicsModule",
     "HasResults",
 ]
 
@@ -33,7 +37,7 @@ def fetch_all(condition):
     """Ask for 1000 trials at a time until there are no more pages."""
     params = {
         "query.cond": condition,
-        "pageSize": 1000,
+        "pageSize": 500,
         "countTotal": "true",
         "fields": ",".join(FIELDS),
     }

@@ -24,10 +24,12 @@ jobs:
       - run: python src/changes.py last_week.csv data/trials.csv > latest_changes.md
       - run: python src/trends.py
       - run: python src/charts.py
+      - run: python src/openings.py
+      - run: python src/openings_figures.py
       - name: Save the new data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/trials.csv data/trends charts latest_changes.md
+          git add data/trials.csv data/trends data/openings charts latest_changes.md
           git diff --cached --quiet || git commit -m "Weekly update"
           git push

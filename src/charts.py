@@ -4,6 +4,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 
+from figure_style import apply_style
 from trends import BEFORE, RECENT
 
 TRENDS = Path("data/trends")
@@ -21,16 +22,15 @@ MIN_LABEL_GAP = 13  # space between line labels, in trials
 
 
 def new_chart(title, height):
-    fig, ax = plt.subplots(figsize=(9, height))
-    ax.set_title(title, loc="left", fontsize=13, pad=14)
-    ax.spines[["top", "right", "left"]].set_visible(False)
-    ax.tick_params(length=0, colors=INK)
+    fig, ax = plt.subplots(figsize=(7.2, height))
+    ax.set_title(title)
+    ax.spines["left"].set_visible(False)
+    ax.tick_params(length=0)
     return fig, ax
 
 
 def save(fig, name):
-    fig.tight_layout()
-    fig.savefig(OUT / f"{name}.png", dpi=150)
+    fig.savefig(OUT / f"{name}.png")  # size, dpi and margins come from figure_style
     plt.close(fig)
 
 
@@ -85,6 +85,7 @@ def stopped_by_approach():
 
 
 def main():
+    apply_style()
     OUT.mkdir(exist_ok=True)
     trials_per_year()
     growth_by_approach()
