@@ -51,7 +51,7 @@ def symptom_gap_figure():
         ax.annotate(f"  {name.replace(' or drooling', '')}", (share, trials),
                     va="center", fontsize=SMALL, color=INK)
 
-    ax.set_title("In Parkinson's, the commonest symptoms have the fewest drug trials")
+    ax.set_title("In Parkinson's, the most common symptoms have the fewest drug trials")
     ax.set_xlabel("Share of people with Parkinson's who have the symptom (%)")
     ax.set_ylabel("Drug trials recruiting or running now")
     ax.set_xlim(16, 60)
